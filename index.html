@@ -1,1 +1,251 @@
-placeholder
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ホームページ保守の見本｜点検から月次レポートが出てくるまで</title>
+<meta name="description" content="預かっているホームページを点検して、取引先に出す月次保守レポートを組むまでの見本。ブラウザだけで動く点検つき。入力は外に送りません。">
+<style>
+:root{--m:#1f5f4f;--s:#f6f3ec;--aka:#c0392b;--line:#ddd8cc}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#2b2b2b;line-height:1.75;background:#fafaf8}
+.wrap{max-width:900px;margin:0 auto;background:#fff}
+header{background:var(--m);color:#fff;padding:26px 24px}
+header h1{margin:0;font-size:23px;line-height:1.5}
+header p{margin:10px 0 0;font-size:14px;opacity:.9}
+main{padding:10px 24px 70px}
+h2{border-left:6px solid var(--m);padding-left:10px;font-size:20px;margin-top:40px}
+h3{font-size:16px;color:var(--m);margin:24px 0 6px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+th{background:var(--s);text-align:left}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.box{background:var(--s);padding:14px 16px;border-radius:6px;font-size:14px;margin:16px 0}
+.aka{color:var(--aka);font-weight:700}
+textarea{width:100%;height:150px;font-family:ui-monospace,Menlo,monospace;font-size:12px;padding:8px;border:1px solid var(--line);border-radius:4px}
+button{background:var(--m);color:#fff;border:0;border-radius:5px;padding:10px 16px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0}
+button.sub{background:#fff;color:var(--m);border:1px solid var(--m)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.kazu{font-size:34px;font-weight:700;color:var(--m);font-variant-numeric:tabular-nums}
+.kome{font-size:12px;color:#666}
+a{color:var(--m)}
+footer{background:#2b2b2b;color:#cfcfcf;padding:22px 24px;font-size:13px}
+ul{padding-left:1.3em}
+label{font-size:13px;font-weight:700;display:block;margin:10px 0 4px}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <h1>預かったホームページを点検して、月次の保守レポートが出てくるまでの見本</h1>
+  <p>数字は機械が測り、説明の文章はAIが書きます。人が決める所だけが赤く残ります。この下の点検はブラウザの中だけで動きます。貼った内容はどこにも送りません。</p>
+</header>
+<main>
+
+<h2>1. 出てくるもの（実物）</h2>
+<p>下が、実際にこの仕組みが出したレポートです。架空の工務店「みどり工務店」の5ページを点検した、2026年12月分です。</p>
+<p><a href="report.html"><strong>→ 月次保守レポート（2026-12）を開く</strong></a></p>
+<div class="box">
+点検した相手のサイトも開けます。<a href="azukari/">今月の状態</a>と、<a href="sengetsu/">先月の状態</a>を別々に置いてあるので、レポートの「変わった行」が本当に変わっているかを自分の目で確かめられます。<br>
+<span class="kome">見本の工務店・金額・電話番号・事例はすべて架空です。実在の取引先ではありません。</span>
+</div>
+
+<h2>2. 貼ると数える（ブラウザの中だけで動きます）</h2>
+<p>預かっているページのHTMLを貼ってください。先月の分も貼ると、金額と電話番号が変わっていないかまで数えます。</p>
+<div class="grid">
+  <div>
+    <label>今月のページのHTML</label>
+    <textarea id="ima" placeholder="ブラウザでページを開いて、ソースを表示して、全部貼ってください"></textarea>
+  </div>
+  <div>
+    <label>先月のページのHTML（なくても動きます）</label>
+    <textarea id="mae" placeholder="先月とっておいた同じページのソース"></textarea>
+  </div>
+</div>
+<button onclick="tenken()">点検する</button>
+<button class="sub" onclick="mihon()">見本を読み込む（先月→今月）</button>
+<button class="sub" onclick="kesu()">消す</button>
+<div id="deta"></div>
+
+<h2>3. 止める理由は5つだけ</h2>
+<p>機械が止まるのは、取り返しがつかなくなる5つのどれかに当たったときだけです。それ以外は数えて表に載せるだけで、止めません。</p>
+<table>
+  <tr><th>止める理由</th><th>当たる例</th></tr>
+  <tr><td>お金が確定する</td><td>料金表の金額が変わった・消えた</td></tr>
+  <tr><td>外に出る</td><td>書きかけの目印が公開中のページに残っている・題名や説明文が無い</td></tr>
+  <tr><td>消える・戻せない</td><td>ページが無くなった・中身が置き換わった</td></tr>
+  <tr><td>人の情報が入る</td><td>電話番号や住所の表記が変わった</td></tr>
+  <tr><td>相手に約束する</td><td>レポートに「来月までに直します」と書こうとした</td></tr>
+</table>
+
+<h2>4. 測った数字</h2>
+<table>
+  <tr><th>測ったこと</th><th>結果</th></tr>
+  <tr><td>点検からレポート1枚までの時間（3回）</td><td class="n">23,426 / 9,893 / 21,411ミリ秒</td></tr>
+  <tr><td>そのうちAIが文章を書いていた時間</td><td class="n">20,807 / 8,478 / 19,143ミリ秒</td></tr>
+  <tr><td>AIを除いた、機械だけの時間</td><td class="n">2,619 / 1,415 / 2,268ミリ秒</td></tr>
+  <tr><td>機械が出した「人が決める件数」（3回）</td><td class="n">7 / 7 / 7件</td></tr>
+  <tr><td>変わった行（3回）</td><td class="n">5 / 5 / 5行</td></tr>
+  <tr><td>リンク切れ（3回）</td><td class="n">2 / 2 / 2件</td></tr>
+  <tr><td>AIの文章に出た「決めてほしい」の行数（3回）</td><td class="n">4 / 4 / 4行</td></tr>
+  <tr><td>AIの文章の「見つかったこと」の箇条書き（3回）</td><td class="n">7 / 8 / 9件</td></tr>
+  <tr><td>レポートの文章の字数（3回）</td><td class="n">1,115 / 1,102 / 1,321字</td></tr>
+  <tr><td>文章の検算（9項目・3回）</td><td class="n">9 / 9 / 8</td></tr>
+</table>
+<div class="box">
+機械が測った所は3回とも完全に同じでした。人が決める件数は3回とも7件、変わった行は3回とも5行です。<br>
+ばらついたのはAIが書いた文章です。箇条書きの数は7件・8件・9件と変わり、3回目は「金額と電話番号の変更3件」と書きました（実際の変更は2件です）。検算がこれを拾って9項目のうち8項目に落ちています。<br>
+<strong>だからレポートには、AIの文章とは別に、機械が数えた表を必ず並べてあります。</strong>文章だけを送ると件数が合いません。
+</div>
+
+<h2>5. 測っていないこと</h2>
+<ul>
+  <li>検索順位・来訪者数・問い合わせ件数。この保守には含みません</li>
+  <li>実在の取引先への納品。見本の工務店は架空で、納品実績はありません</li>
+  <li>この仕組みで保守契約が取れた・売上が増えたという計測。していません</li>
+  <li>測ったのは3回ずつです。Windowsでは動かしていません</li>
+</ul>
+
+</main>
+<footer>
+この見本は記事の説明用に作ったものです。貼ったHTMLはこのページの中だけで処理していて、外部には送っていません（通信する処理をこのページは持っていません）。
+</footer>
+</div>
+
+<script>
+var MIHON_MAE = `<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>料金のめやす｜みどり工務店</title>
+<meta name="description" content="外壁塗装・水まわり・内装のリフォーム料金のめやすを掲載しています。">
+</head><body>
+<h1>料金のめやす</h1>
+<table>
+<tr><td>外壁の塗り替え（シリコン）</td><td>&yen;980,000〜</td></tr>
+<tr><td>屋根の塗り替え</td><td>&yen;280,000〜</td></tr>
+</table>
+<p>お問い合わせ 047-000-0000</p>
+<a href="jirei.html">施工事例</a>
+</body></html>`;
+
+var MIHON_IMA = `<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>料金のめやす｜みどり工務店</title>
+</head><body>
+<h1>料金のめやす</h1>
+<table>
+<tr><td>外壁の塗り替え（シリコン）</td><td>&yen;1,180,000〜</td></tr>
+<tr><td>屋根の塗り替え</td><td>&yen;280,000〜</td></tr>
+</table>
+<p>お問い合わせ 047-311-2288</p>
+<p>TODO: キャンペーンの文を入れる</p>
+<a href="jirei.html">施工事例</a>
+<a href="campaign.html">キャンペーン</a>
+</body></html>`;
+
+var KAKIKAKE = ['TODO','ToDo','lorem ipsum','Lorem','ダミー','dummy','000-0000','XXX','xxxx','ここに','〇〇','○○','未定'];
+
+function tagNaka(h, na){
+  var m = h.match(new RegExp('<'+na+'[^>]*>([\\s\\S]*?)<\\/'+na+'>','i'));
+  return m ? m[1].replace(/<[^>]+>/g,'').trim() : null;
+}
+function metaNaka(h, na){
+  var m = h.match(new RegExp('<meta[^>]*name\\s*=\\s*["\']'+na+'["\'][^>]*>','i'));
+  if(!m) return null;
+  var c = m[0].match(/content\s*=\s*["']([^"']*)["']/i);
+  return c ? c[1].trim() : '';
+}
+function kingaku(h){
+  var d = [], m;
+  var r1 = /[¥￥]\s?([0-9][0-9,]{2,})/g;
+  while((m = r1.exec(h)) !== null) d.push('¥'+m[1]);
+  var r2 = /([0-9][0-9,]{2,})\s?円/g;
+  while((m = r2.exec(h)) !== null) d.push(m[1]+'円');
+  return d.filter(function(v,i){return d.indexOf(v)===i;});
+}
+function denwa(h){
+  var d = [], m, r = /0\d{1,4}-\d{2,4}-\d{3,4}/g;
+  while((m = r.exec(h)) !== null) d.push(m[0]);
+  return d.filter(function(v,i){return d.indexOf(v)===i;});
+}
+function furuiToshi(h){
+  var ima = new Date().getFullYear(), d = [], m, r = /(20[0-9]{2})\s?年/g;
+  while((m = r.exec(h)) !== null){ if(Number(m[1]) < ima) d.push(m[0]); }
+  return d.filter(function(v,i){return d.indexOf(v)===i;});
+}
+function hiraku(h){
+  var img = h.match(/<img\s[^>]*>/gi) || [];
+  var altNashi = img.filter(function(t){ return !/alt\s*=\s*["'][^"']+["']/i.test(t); }).length;
+  var a = h.match(/<a\s[^>]*href\s*=\s*["'][^"']+["']/gi) || [];
+  return {
+    title: tagNaka(h,'title'),
+    setsumei: metaNaka(h,'description'),
+    h1: (h.match(/<h1[\s>]/gi) || []).length,
+    viewport: /name\s*=\s*["']viewport["']/i.test(h),
+    img: img.length, altNashi: altNashi, link: a.length,
+    kakikake: KAKIKAKE.filter(function(k){ return h.indexOf(k) >= 0; }),
+    kingaku: kingaku(h), denwa: denwa(h), furui: furuiToshi(h)
+  };
+}
+function sa(a, b){
+  var kieta = a.filter(function(x){ return b.indexOf(x) < 0; });
+  var fueta = b.filter(function(x){ return a.indexOf(x) < 0; });
+  return { kieta: kieta, fueta: fueta, kawatta: kieta.length > 0 || fueta.length > 0 };
+}
+function esc(s){ return String(s === null || s === undefined ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function tenken(){
+  var imaH = document.getElementById('ima').value;
+  var maeH = document.getElementById('mae').value;
+  var d = document.getElementById('deta');
+  if(!imaH.trim()){ d.innerHTML = '<div class="box">今月のHTMLが空です。ページのソースを貼ってください。</div>'; return; }
+  var i = hiraku(imaH);
+  var m = maeH.trim() ? hiraku(maeH) : null;
+  var tomeru = [];
+  if(i.kakikake.length) tomeru.push(['外に出る','書きかけの目印が残っている：' + i.kakikake.join(' / ')]);
+  if(!i.title) tomeru.push(['外に出る','題名が無い']);
+  if(i.setsumei === null) tomeru.push(['外に出る','説明文が無い']);
+  if(m){
+    var k = sa(m.kingaku, i.kingaku);
+    if(k.kawatta) tomeru.push(['お金が確定する','金額が変わった（消えた：' + (k.kieta.join(', ') || 'なし') + ' ／ 増えた：' + (k.fueta.join(', ') || 'なし') + '）']);
+    var dn = sa(m.denwa, i.denwa);
+    if(dn.kawatta) tomeru.push(['人の情報が入る','電話番号が変わった（消えた：' + (dn.kieta.join(', ') || 'なし') + ' ／ 増えた：' + (dn.fueta.join(', ') || 'なし') + '）']);
+    if(m.link > i.link) tomeru.push(['消える・戻せない','リンクが ' + m.link + ' 本から ' + i.link + ' 本に減った']);
+  }
+  var rows = [
+    ['題名', i.title || '（無い）', m ? (m.title || '（無い）') : '-'],
+    ['説明文の字数', i.setsumei === null ? '（無い）' : i.setsumei.length + '字', m ? (m.setsumei === null ? '（無い）' : m.setsumei.length + '字') : '-'],
+    ['大見出しの数', i.h1, m ? m.h1 : '-'],
+    ['スマホ向けの指定', i.viewport ? 'ある' : '（無い）', m ? (m.viewport ? 'ある' : '（無い）') : '-'],
+    ['リンクの本数', i.link + '本', m ? m.link + '本' : '-'],
+    ['画像', i.img + '点（説明文の抜け ' + i.altNashi + '点）', m ? m.img + '点' : '-'],
+    ['金額の表記', i.kingaku.join(' / ') || 'なし', m ? (m.kingaku.join(' / ') || 'なし') : '-'],
+    ['電話番号', i.denwa.join(' / ') || 'なし', m ? (m.denwa.join(' / ') || 'なし') : '-'],
+    ['去年以前の年の表記', i.furui.join(' / ') || 'なし', m ? (m.furui.join(' / ') || 'なし') : '-'],
+    ['書きかけの目印', i.kakikake.join(' / ') || 'なし', m ? (m.kakikake.join(' / ') || 'なし') : '-']
+  ];
+  var html = '<h3>人が決める件数</h3><p class="kazu">' + tomeru.length + '件</p>';
+  if(tomeru.length){
+    html += '<table><tr><th>止める理由</th><th>中身</th></tr>' +
+      tomeru.map(function(t){ return '<tr><td class="aka">' + esc(t[0]) + '</td><td>' + esc(t[1]) + '</td></tr>'; }).join('') + '</table>';
+  } else {
+    html += '<div class="box">止める理由に当たるものはありませんでした。この月は確認なしで受け取ってもらえます。</div>';
+  }
+  html += '<h3>数えた中身</h3><table><tr><th>項目</th><th>今月</th><th>先月</th></tr>' +
+    rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('') + '</table>';
+  if(!m) html += '<p class="kome">先月のHTMLを貼ると、金額と電話番号とリンク本数の変化も数えます。</p>';
+  d.innerHTML = html;
+}
+function mihon(){
+  document.getElementById('mae').value = MIHON_MAE;
+  document.getElementById('ima').value = MIHON_IMA;
+  tenken();
+}
+function kesu(){
+  document.getElementById('mae').value = '';
+  document.getElementById('ima').value = '';
+  document.getElementById('deta').innerHTML = '';
+}
+</script>
+</body></html>
